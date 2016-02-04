@@ -1,10 +1,10 @@
 ===Protocol Description===
 Jotta is accessed with tls on port 443
 Jotta uses a couple of server addresses:
- * www.jottacloud.com (most? apps uses this)
- * jfs.jottacloud.com (windows client uses this too)
- * cartman.jottacloud.com (windows client uses this)
- * websocket.jottacloud.com (for events, used by windows client)
+* www.jottacloud.com (most? apps uses this)
+* jfs.jottacloud.com (windows client uses this too)
+* cartman.jottacloud.com (windows client uses this)
+* websocket.jottacloud.com (for events, used by windows client)
 
 The main parts of the api is accessed at /jfs, accessible on www and jfs addresses.
 
@@ -26,6 +26,12 @@ it looks like this:
 
 Then using that on a plain version 13 websocket connection to
  https://websocket.jottacloud.com/ws/{username}/{authToken}
+
+=====Ping=====
+The client needs to keep the connection alive with regular pings
+ {"PING":"Ok"}
+The server responds with
+ {"PONG":"ok"}
 
 =====Event subscription=====
 Get notified about events on the cloud storage.
